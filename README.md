@@ -3,7 +3,8 @@
 Runnable examples from the book, organised by chapter. Copy a folder,
 read the file, then run it. Versions checked December 2026:
 Ollama 0.40.22, Open WebUI v0.13.5, llama.cpp b12977,
-Eclipse Mosquitto 2.1.4.
+Eclipse Mosquitto 2.1.4,
+@modelcontextprotocol/server-filesystem 2.5.0 (pinned in ch17-mcp).
 
 One architecture rule runs through every folder: exactly one Ollama
 per machine. In the reference stack it is the Chapter 12 container,
@@ -21,7 +22,7 @@ does not merge with the container's.
                     Ollama), .env.example
 - ch16-agent/       agent.py (two tools, gated write, UTF-8 notes
                     with cp1253 fallback)
-- ch17-mcp/         mcp-config.json (filesystem, read-only)
+- ch17-mcp/         mcp-config.json (filesystem 2.5.0 pinned, read-only)
 - ch18-esp32/       sketch.ino (non-blocking, keepalive-safe),
                     secrets.example.h, bridge.py (stale readings
                     reported, never narrated as current),
@@ -39,7 +40,7 @@ and your software versions.
 
 ## Production note (print/PDF)
 Cached Contents page numbers in the .docx match the LibreOffice check
-render (202 pages; Carlito, metric-compatible with Calibri, and
+render (203 pages; Carlito, metric-compatible with Calibri, and
 DejaVu Sans Mono substituted for Consolas). Before exporting the
 paperback PDF in Microsoft Word: right-click the Contents list ->
 Update Field -> Update entire table, then re-check pagination and

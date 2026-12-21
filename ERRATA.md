@@ -3,6 +3,34 @@
 Corrections to the December 2026 edition, newest first.
 Format: chapter — printed text — correction — versions affected.
 
+## 2026-12-21 — second pre-publication correction round
+
+- Chapter 18 — on Linux the Mosquitto password file created by the
+  documented commands is root-owned and the broker, running as user
+  1883, refuses it with "Unable to open pwfile" — the chapter now
+  gives `sudo chown 1883:1883 passwd` before `docker compose up -d`
+  (Docker Desktop on Windows/macOS maps ownership; skip it there),
+  and every command is one line, because PowerShell does not treat
+  a trailing backslash as a line continuation.
+- Chapter 9 — the Modelfile example only worked with a native
+  install — the Docker form is now given:
+  `docker compose cp Modelfile ollama:/tmp/Modelfile` then
+  `docker compose exec ollama ollama create tech-editor -f /tmp/Modelfile`.
+- Appendix B — the CPU-only variant contradicted itself about the
+  GPU reservation — corrected; the base file has none.
+- Glossary and warning boxes — whole entries were bold — only the
+  term and the Trap lead-in are bold now.
+- Chapter 16 agent — search returned only filenames — it now
+  returns an excerpt around each match.
+- Chapter 17 — the filesystem MCP server example pinned no version
+  — it now pins @modelcontextprotocol/server-filesystem@2.5.0.
+- Chapter 18 bridge — a sensor that never sent anything produced
+  silence forever — the bridge now warns after five minutes with
+  no fresh readings and repeats the warning every fifteen minutes.
+- About the Author — the photograph showed a second person at low
+  resolution — removed until a solo, higher-resolution photograph
+  is supplied.
+
 ## 2026-12-21 — pre-publication correction round
 
 The corrected manuscript and companion files of 2026-12-21 supersede
