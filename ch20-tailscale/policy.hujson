@@ -1,0 +1,17 @@
+{
+  // Who may assign the homelab tag
+  "tagOwners": { "tag:homelab": ["autogroup:admin"] },
+  "groups": {
+    "group:family": ["parent@example.com", "partner@example.com"]
+  },
+  "grants": [
+    // Family reaches Open WebUI via Serve, nothing else
+    {"src": ["group:family"], "dst": ["tag:homelab"], "ip": ["tcp:443"]},
+    // Admins reach the tagged server by SSH. A tagged device
+    // belongs to its tag, not to autogroup:self.
+    {"src": ["autogroup:admin"], "dst": ["tag:homelab"],
+     "ip": ["tcp:22", "tcp:443"]},
+    // Admins keep full access to their own devices
+    {"src": ["autogroup:admin"], "dst": ["autogroup:self"], "ip": ["*"]}
+  ]
+}
