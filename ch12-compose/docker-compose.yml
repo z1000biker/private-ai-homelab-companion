@@ -5,7 +5,19 @@ services:
     restart: unless-stopped
     volumes:
       - ollama-models:/root/.ollama
-    # No ports: reachable only on the Compose network.
+    ports:
+      # Host programs (agent, bridge, VS Code) use this loopback address.
+      # The 127.0.0.1 prefix keeps the unauthenticated API off the LAN.
+      - "127.0.0.1:11434:11434"
+    # NVIDIA on Linux or Windows/WSL2: uncomment this whole deploy block.
+    # CPU-only machines leave it commented out.
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
     # environment:
     #   - OLLAMA_KEEP_ALIVE=30m
     #   - OLLAMA_NUM_PARALLEL=2
@@ -31,3 +43,11 @@ volumes:
     name: ollama-models
   open-webui-data:
     name: open-webui-data
+
+# First start, from this folder:
+#   docker compose up -d
+#   docker compose exec ollama ollama pull qwen3.5:4b
+#   docker compose exec ollama ollama pull bge-m3
+#   docker compose exec ollama ollama list
+# Models pulled by a native Ollama install live somewhere else and are
+# not visible to this container.

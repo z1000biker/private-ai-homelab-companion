@@ -1,0 +1,24 @@
+# Apple Silicon variant. Ollama runs natively on macOS, not in Docker,
+# so it can use unified memory and the GPU. Start Ollama first and pull
+# the models into that native install:
+#   ollama pull qwen3.5:4b
+#   ollama pull bge-m3
+# Then start only Open WebUI:
+#   docker compose -f docker-compose.mac.yml up -d
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:v0.13.5
+    container_name: open-webui
+    restart: unless-stopped
+    environment:
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:3000:8080"
+    volumes:
+      - open-webui-data:/app/backend/data
+volumes:
+  open-webui-data:
+    name: open-webui-data
