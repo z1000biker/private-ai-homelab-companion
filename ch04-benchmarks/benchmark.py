@@ -51,11 +51,17 @@ def get(host, path, timeout=30):
         return json.loads(r.read().decode())
 
 
-def run_once(host, model, num_ctx, think=False):
-    """One streamed generation; returns timing dict."""
+def run_once(host, model, num_ctx, think=False, nonce=""):
+    """One streamed generation; returns timing dict.
+
+    The nonce goes FIRST in the prompt. Ollama reuses the KV cache
+    only while the prompt matches from the first token, so a unique
+    opening forces a full, honest prefill on every run instead of a
+    cache hit that inflates the prompt rate.
+    """
     payload = {
         "model": model,
-        "prompt": PROMPT,
+        "prompt": (f"Benchmark run {nonce}. " + PROMPT) if nonce else PROMPT,
         "stream": True,
         "think": think,
         "options": {"num_ctx": num_ctx, "temperature": 0, "seed": 42},
@@ -77,13 +83,21 @@ def run_once(host, model, num_ctx, think=False):
     eval_count = final.get("eval_count", 0)
     eval_s = final.get("eval_duration", 0) / ns
     prompt_count = final.get("prompt_eval_count", 0)
+    # Since Ollama 0.33.3, prompt_eval_duration covers only the
+    # UNCACHED prompt tokens, while prompt_eval_count is the total.
+    # Dividing total by that duration inflates the rate on cache
+    # hits; subtract the cached count first.
+    prompt_cached = final.get("prompt_eval_cached_count", 0)
+    prompt_uncached = max(prompt_count - prompt_cached, 0)
     prompt_s = final.get("prompt_eval_duration", 0) / ns
     return {
         "wall_s": wall,
         "ttft_s": (first_token_at - start) if first_token_at else None,
         "load_s": final.get("load_duration", 0) / ns,
         "prompt_tokens": prompt_count,
-        "prompt_tps": prompt_count / prompt_s if prompt_s else None,
+        "prompt_cached": prompt_cached,
+        "prompt_tps": (prompt_uncached / prompt_s
+                       if prompt_s and prompt_uncached else None),
         "gen_tokens": eval_count,
         "gen_tps": eval_count / eval_s if eval_s else None,
     }
@@ -137,15 +151,18 @@ def main():
     for think in modes:
         label = "think on" if think else "think off"
         print(f"Cold run, {label} (includes model load)...")
-        cold = run_once(args.host, args.model, args.num_ctx, think)
+        cold = run_once(args.host, args.model, args.num_ctx, think,
+                        nonce=f"cold-{label}")
         print(f"  load {cold['load_s']:.1f}s, TTFT {fmt(cold['ttft_s'],2)}s, "
               f"generation {fmt(cold['gen_tps'])} tokens/s")
         warm = []
         for i in range(args.runs):
-            r = run_once(args.host, args.model, args.num_ctx, think)
+            r = run_once(args.host, args.model, args.num_ctx, think,
+                         nonce=f"warm-{label}-{i}")
             warm.append(r)
             print(f"Warm run {i+1}, {label}: TTFT {fmt(r['ttft_s'],2)}s, "
-                  f"prompt {fmt(r['prompt_tps'],0)} tokens/s, "
+                  f"prompt {fmt(r['prompt_tps'],0)} tokens/s "
+              f"({r['prompt_cached']} cached), "
                   f"generation {fmt(r['gen_tps'])} tokens/s")
         med = {key: statistics.median(
                    [r[key] for r in warm if r[key] is not None])
