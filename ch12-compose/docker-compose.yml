@@ -1,0 +1,33 @@
+services:
+  ollama:
+    image: ollama/ollama:0.40.22
+    container_name: ollama
+    restart: unless-stopped
+    volumes:
+      - ollama-models:/root/.ollama
+    # No ports: reachable only on the Compose network.
+    # environment:
+    #   - OLLAMA_KEEP_ALIVE=30m
+    #   - OLLAMA_NUM_PARALLEL=2
+    #   - OLLAMA_MAX_LOADED_MODELS=2
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:v0.13.5
+    container_name: open-webui
+    restart: unless-stopped
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY}
+    ports:
+      - "127.0.0.1:3000:8080"
+    volumes:
+      - open-webui-data:/app/backend/data
+    depends_on:
+      - ollama
+volumes:
+  # Explicit names: without them Compose prefixes volume names with the
+  # project name (for example ch12-compose_open-webui-data), and a backup
+  # script mounting the plain name would archive a new, empty volume.
+  ollama-models:
+    name: ollama-models
+  open-webui-data:
+    name: open-webui-data
