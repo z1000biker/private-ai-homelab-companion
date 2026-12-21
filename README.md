@@ -40,7 +40,7 @@ and your software versions.
 
 ## Production note (print/PDF)
 Cached Contents page numbers in the .docx match the LibreOffice check
-render (203 pages; Carlito, metric-compatible with Calibri, and
+render (206 pages; Carlito, metric-compatible with Calibri, and
 DejaVu Sans Mono substituted for Consolas). Before exporting the
 paperback PDF in Microsoft Word: right-click the Contents list ->
 Update Field -> Update entire table, then re-check pagination and

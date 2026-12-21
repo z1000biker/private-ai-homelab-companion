@@ -3,6 +3,33 @@
 Corrections to the December 2026 edition, newest first.
 Format: chapter — printed text — correction — versions affected.
 
+## 2026-12-21 — numbers and legal round (chapters 4, 5, 22)
+
+- Chapter 4 — the 756 prompt tokens/s median was a prompt-cache
+  artefact: identical warm prompts reused the KV cache, and since
+  Ollama 0.33.3 prompt_eval_duration times only uncached tokens
+  while prompt_eval_count is the total. The chapter now explains
+  the cache accounting, withdraws the median as a reading speed,
+  and keeps llama-bench pp512 as the uncached reference.
+  benchmark.py and colab.ipynb now use a unique prompt opening
+  per run and subtract prompt_eval_cached_count before dividing.
+- Chapter 5 — the balanced tier bought new was priced at
+  EUR 900-1,200, which its own price list refutes: platform,
+  32 GB DDR5, storage and backups alone pass EUR 1,000 before a
+  GPU. Balanced new is now EUR 1,460-2,140 by basket sum, and
+  serious new EUR 2,330-3,100 with closed line ranges. Figure
+  5.1 shows all five shapes. Break-even now states plainly that
+  starter and balanced-used beat a subscription you would truly
+  pay for five years, lose against a free tier, and can be
+  reversed by maintenance time.
+- Chapter 22 — added the GDPR household exemption and where it
+  ends, Article 35 DPIA screening and triggers, Article 36
+  prior consultation, and the 2026 Digital Omnibus
+  (Regulation (EU) 2026/1744) softening of AI Act Article 4:
+  support AI literacy, no guaranteed level, no certificate or
+  knowledge measurement mandated; high-risk human-oversight
+  training remains.
+
 ## 2026-12-21 — second pre-publication correction round
 
 - Chapter 18 — on Linux the Mosquitto password file created by the
