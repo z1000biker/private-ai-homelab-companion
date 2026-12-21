@@ -13,6 +13,7 @@ MODEL = os.environ.get("OLLAMA_MODEL", "qwen3.5:4b")
 INTERVAL = 900   # then summarise every 15 minutes
 FIRST_DELAY = 60 # first briefing 60 s after fresh readings arrive
 STALE_AFTER = 180  # 6 missed 30-second readings: value is not current
+NO_SENSOR_AFTER = 300  # warn if nothing fresh arrives within 5 min
 EXPECTED = ("home/classroom/temperature",
             "home/classroom/humidity")
 readings = queue.Queue()
@@ -86,6 +87,8 @@ def summarise(client, now):
 def worker(client):
     last = None        # monotonic time of the last briefing
     ready_since = None # when fresh readings first arrived
+    started = time.monotonic()
+    warned_at = None   # last no-sensor warning
     while True:
         try:
             topic, value, received = readings.get(timeout=5)
@@ -98,9 +101,18 @@ def worker(client):
         due_first = (last is None and ready_since is not None
                      and now - ready_since >= FIRST_DELAY)
         due_next = last is not None and now - last >= INTERVAL
+        # A sensor that never sends must not mean silence forever:
+        # warn after five minutes, then repeat with the briefings.
+        due_warn = (not fresh_topics(now)
+                    and now - started >= NO_SENSOR_AFTER
+                    and (warned_at is None
+                         or now - warned_at >= INTERVAL))
         if due_first or due_next:
             summarise(client, now)
             last = now
+        elif due_warn:
+            summarise(client, now)
+            warned_at = now
 
 if __name__ == "__main__":
     client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2,
