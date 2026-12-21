@@ -3,6 +3,15 @@
 Corrections to the December 2026 edition, newest first.
 Format: chapter — printed text — correction — versions affected.
 
+## 2026-12-21 — editorial round
+
+- The manuscript was cut by about 18% (49,038 to 40,376 words
+  in paragraphs): non-workshop summary lists that restated the
+  prose were removed, Trap boxes went from 115 to 28 (one per
+  chapter), and 75 paragraphs were tightened. Code, commands,
+  tables, numbers and workshop exercises were preserved and
+  verified against the companion files.
+
 ## 2026-12-21 — numbers and legal round (chapters 4, 5, 22)
 
 - Chapter 4 — the 756 prompt tokens/s median was a prompt-cache
