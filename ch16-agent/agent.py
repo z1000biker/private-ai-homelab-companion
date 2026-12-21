@@ -21,14 +21,19 @@ def read_note(path: Path) -> str:
         return path.read_text(encoding="cp1253")
 
 def search_notes(keyword: str) -> str:
-    """Search note titles and text for a keyword."""
+    """Search notes for a keyword; return filename plus excerpt."""
     if not isinstance(keyword, str) or not keyword.strip():
         return "Error: keyword must be non-empty text."
     hits = []
     for path in sorted(NOTES.glob("*.md")):
-        if keyword.lower() in read_note(path).lower():
-            hits.append(path.name)
-    return "Matches: " + (", ".join(hits) if hits else "none")
+        text = read_note(path)
+        at = text.lower().find(keyword.lower())
+        if at >= 0:
+            start = max(0, at - 60)
+            excerpt = " ".join(
+                text[start:at + len(keyword) + 60].split())
+            hits.append(f"{path.name}: ...{excerpt}...")
+    return "Matches:\n" + ("\n".join(hits) if hits else "none")
 
 def create_draft(filename: str, text: str) -> str:
     """Create a new draft file inside the notes folder."""
