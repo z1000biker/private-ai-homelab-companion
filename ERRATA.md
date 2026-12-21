@@ -3,4 +3,45 @@
 Corrections to the December 2026 edition, newest first.
 Format: chapter — printed text — correction — versions affected.
 
-(No entries yet for this edition.)
+## 2026-12-21 — pre-publication correction round
+
+The corrected manuscript and companion files of 2026-12-21 supersede
+every earlier pre-publication copy. The earlier draft must not be
+published or followed. What changed:
+
+- Chapters 9, 11–13, 16, 18, 26 and Appendices A, B, F — the draft
+  installed a native Ollama and then a second, empty Ollama in
+  Docker, and host programs called 127.0.0.1:11434 while Compose
+  published no such port — corrected to one Ollama per machine: the
+  reference container publishes 127.0.0.1:11434:11434 (loopback
+  only), models including bge-m3 are pulled inside the container,
+  and native Ollama is the documented Apple Silicon /
+  unsupported-GPU variant.
+- Chapter 12 and Appendix B — the promised NVIDIA reservation block
+  and Apple Silicon Compose variant were missing — both are now
+  printed in full and shipped as docker-compose.nvidia.yml and
+  docker-compose.mac.yml.
+- Chapter 18 — no MQTT broker setup was given — a complete
+  Mosquitto 2.1.4 setup with per-device passwords and ACLs is now
+  in the chapter and in ch18-esp32/.
+- Chapter 18 bridge — the last sensor value was kept forever and
+  narrated as current — readings now carry receipt times; topics
+  silent for over three minutes are reported stale with the old
+  value omitted.
+- Chapter 18 ESP32 sketch — delay(30000) starved PubSubClient's
+  15-second keepalive and the promised reconnect backoff was absent
+  — the sketch is now non-blocking (millis() scheduling,
+  60-second keepalive, exponential backoff, retained Last Will).
+- Chapter 16 agent — Greek notes on Windows failed to match without
+  an explicit encoding — notes are read as UTF-8 with a cp1253
+  fallback and drafts are written as UTF-8.
+- Chapters 3 and 8 — Qwen4-35B-A3B's 36–37 GB download was treated
+  as its memory requirement — rewritten around the lazy n-gram
+  table: about 21.9 GB VRAM measured at 32k context on an RTX 4090,
+  with Ollama's default draft settings spilling to CPU and the
+  tuned settings that restore full-GPU speed.
+- Mechanical — exercise numbering (1, 1, 1, 1), code type size,
+  the missing Chapter 28 jobs-to-models table, Chapters 27 and 28
+  both calling themselves the closing chapter, the glossary's two
+  alphabetical runs, Figure 5.1 and Figure 12.1 disagreeing with
+  the text, and a house image in About the Author are all fixed.
