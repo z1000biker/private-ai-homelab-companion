@@ -1,0 +1,10 @@
+# Secrets and local data: never commit these
+.env
+ch18-esp32/passwd
+ch18-esp32/acl
+secrets.h
+*.tar.gz
+*.tar.gz.partial
+*.sha256
+results-*.jsonl
+__pycache__/

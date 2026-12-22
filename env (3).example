@@ -1,0 +1,5 @@
+# Copy to .env in this folder. Never commit .env.
+# The live stack's network, from: docker network ls
+LIVE_NETWORK=ai-homelab_default
+# The same key as the live stack's .env
+WEBUI_SECRET_KEY=

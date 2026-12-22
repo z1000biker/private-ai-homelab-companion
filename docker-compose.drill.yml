@@ -1,0 +1,30 @@
+# Restore drill (Chapter 23): a second Open WebUI on the restored volume.
+# Own project, container, port and volume; the live volume is not mounted.
+#   docker network ls       (find the live stack's network, ending _default)
+#   Set LIVE_NETWORK and WEBUI_SECRET_KEY in a file named .env here.
+#   docker compose -f docker-compose.drill.yml up -d
+# Apple Silicon (native Ollama): also set in that .env
+#   DRILL_OLLAMA_URL=http://host.docker.internal:11434
+name: homelab-drill
+services:
+  webui-drill:
+    image: ghcr.io/open-webui/open-webui:v0.13.5
+    container_name: open-webui-drill
+    environment:
+      - OLLAMA_BASE_URL=${DRILL_OLLAMA_URL:-http://ollama:11434}
+      - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY:?set it in .env}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:3001:8080"
+    volumes:
+      - drill-data:/app/backend/data
+    networks: [live]
+volumes:
+  drill-data:
+    external: true
+    name: open-webui-drill
+networks:
+  live:
+    external: true
+    name: ${LIVE_NETWORK:?set it in .env}

@@ -19,7 +19,8 @@ does not merge with the container's.
 - ch12-compose/     docker-compose.yml (reference stack, loopback
                     ports), docker-compose.nvidia.yml (GPU override),
                     docker-compose.mac.yml (Apple Silicon, native
-                    Ollama), .env.example
+                    Ollama), .env.example, small-context.py (turns off
+                    built-in tools on an existing Open WebUI)
 - ch16-agent/       agent.py (two tools, gated write, UTF-8 notes
                     with cp1253 fallback)
 - ch17-mcp/         mcp-config.json (filesystem 2.5.0 pinned, read-only)
@@ -30,9 +31,12 @@ does not merge with the container's.
                     acl.example + .env.example (Mosquitto broker
                     with per-device passwords and ACLs)
 - ch20-tailscale/   policy.hujson (grants example)
-- ch23-backup/      backup.sh, restore.sh
+- ch23-backup/      backup.sh, restore.sh, docker-compose.drill.yml +
+                    .env.example (second Open WebUI on port 3001 for
+                    the restore drill)
 - evaluation/       prompts.jsonl, evaluate.py
-- security/         audit.py
+- security/         audit.py (Linux, Windows, macOS; reports
+                    INCOMPLETE when a check could not run)
 - worksheets/       checklists and log templates
 
 Errata: see ERRATA.md. Report chapter, printed text, correction,
@@ -40,7 +44,7 @@ and your software versions.
 
 ## Production note (print/PDF)
 Cached Contents page numbers in the .docx match the LibreOffice check
-render (177 pages after the editorial cut; Carlito, metric-compatible with Calibri, and
+render (175 pages; Carlito, metric-compatible with Calibri, and
 DejaVu Sans Mono substituted for Consolas). Before exporting the
 paperback PDF in Microsoft Word: right-click the Contents list ->
 Update Field -> Update entire table, then re-check pagination and

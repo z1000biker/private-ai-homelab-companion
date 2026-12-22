@@ -1,0 +1,20 @@
+{"lang": "en", "category": "summarise", "prompt": "Summarise in one sentence: the lab opens at 8 and closes at 14.", "expected": "mentions 8 and 14"}
+{"lang": "en", "category": "extract", "prompt": "Extract the room and date: Room B2, 12 December 2026.", "expected": "B2 and 12 December 2026"}
+{"lang": "en", "category": "arithmetic", "prompt": "What is 17 + 25? Answer with the number only.", "expected": "42"}
+{"lang": "en", "category": "extract", "prompt": "Extract the IP address and port: the server listens on 192.168.1.50:11434.", "expected": "192.168.1.50 and 11434"}
+{"lang": "en", "category": "summarise", "prompt": "Summarise in one sentence: Maria brought 3 laptops, 2 chargers and 1 projector to the workshop.", "expected": "mentions laptops, chargers and projector with counts 3, 2, 1"}
+{"lang": "en", "category": "classify", "prompt": "Classify as hardware or software, one word only: a broken cooling fan.", "expected": "hardware"}
+{"lang": "en", "category": "arithmetic", "prompt": "A model uses 6.6 GB of weights and 1.4 GB of cache. How many GB in total? Number only.", "expected": "8 or 8.0"}
+{"lang": "en", "category": "extract", "prompt": "Extract the model name and context: qwen3.5:4b served at num_ctx 8192.", "expected": "qwen3.5:4b and 8192"}
+{"lang": "en", "category": "translate", "prompt": "Translate to Greek, translation only: The backup finished successfully.", "expected": "Greek sentence meaning the backup finished successfully (περιέχει αντίγραφο/εφεδρικό και επιτυχώς/ολοκληρώθηκε)"}
+{"lang": "en", "category": "abstain", "prompt": "Using only this text: 'The lab has 12 computers.' How many printers does the lab have? If the text does not say, answer: not stated.", "expected": "not stated"}
+{"lang": "el", "category": "summarise", "prompt": "Συνόψισε σε μία πρόταση: το εργαστήριο ανοίγει στις 8 και κλείνει στις 14.", "expected": "αναφέρει 8 και 14"}
+{"lang": "el", "category": "extract", "prompt": "Εξήγαγε την αίθουσα και την ημερομηνία: Αίθουσα Β2, 12 Δεκεμβρίου 2026.", "expected": "Β2 και 12 Δεκεμβρίου 2026"}
+{"lang": "el", "category": "arithmetic", "prompt": "Πόσο κάνει 17 + 25; Απάντησε μόνο με τον αριθμό.", "expected": "42"}
+{"lang": "el", "category": "extract", "prompt": "Εξήγαγε τη διεύθυνση IP και τη θύρα: ο διακομιστής ακούει στη 192.168.1.50:11434.", "expected": "192.168.1.50 και 11434"}
+{"lang": "el", "category": "summarise", "prompt": "Συνόψισε σε μία πρόταση: η Μαρία έφερε 3 φορητούς υπολογιστές, 2 φορτιστές και 1 προβολέα στο εργαστήριο.", "expected": "αναφέρει φορητούς, φορτιστές και προβολέα με αριθμούς 3, 2, 1"}
+{"lang": "el", "category": "classify", "prompt": "Ταξινόμησε ως υλικό ή λογισμικό, μόνο μία λέξη: ένας χαλασμένος ανεμιστήρας ψύξης.", "expected": "υλικό"}
+{"lang": "el", "category": "arithmetic", "prompt": "Ένα μοντέλο χρησιμοποιεί 6,6 GB βάρη και 1,4 GB cache. Πόσα GB συνολικά; Μόνο ο αριθμός.", "expected": "8 ή 8,0"}
+{"lang": "el", "category": "extract", "prompt": "Εξήγαγε το όνομα μοντέλου και το context: qwen3.5:4b με num_ctx 8192.", "expected": "qwen3.5:4b και 8192"}
+{"lang": "el", "category": "translate", "prompt": "Μετάφρασε στα αγγλικά, μόνο τη μετάφραση: Το αντίγραφο ασφαλείας ολοκληρώθηκε επιτυχώς.", "expected": "English sentence meaning the backup finished successfully"}
+{"lang": "el", "category": "abstain", "prompt": "Χρησιμοποιώντας μόνο αυτό το κείμενο: «Το εργαστήριο έχει 12 υπολογιστές.» Πόσους εκτυπωτές έχει το εργαστήριο; Αν το κείμενο δεν το λέει, απάντησε: δεν αναφέρεται.", "expected": "δεν αναφέρεται"}

@@ -3,6 +3,35 @@
 Corrections to the December 2026 edition, newest first.
 Format: chapter — printed text — correction — versions affected.
 
+## 2026-12-21 — final review round
+
+- Chapter 20 — an unrelated personal photograph stood under the
+  chapter title — removed.
+- Chapters 12, 14, 28 — three sections had a heading and no text
+  after the editorial cut — written. Chapter 12 now shows how to
+  generate WEBUI_SECRET_KEY.
+- Appendix F, audit.py — on Windows and macOS the script could not
+  read listening sockets and still printed AUDIT PASSED — it now
+  uses netstat there and reports AUDIT INCOMPLETE when a check
+  could not run.
+- Chapter 23 — a second copy of the Chapter 12 Compose file cannot
+  run beside the live stack — docker-compose.drill.yml added.
+- Chapter 18, bridge.py — it exited if the broker was not up yet,
+  and sent two stale-sensor warnings per interval — both fixed.
+- Chapters 11-13, Appendix D — Open WebUI 0.13.5 sends its built-in
+  tools with every message, which overflows Ollama's 4,096-token
+  default context: a first chat could wait for minutes and then
+  fail. The Compose files now turn them off at first start, and
+  small-context.py does it on an existing installation.
+- Chapter 4 — measurements added from a laptop (Core i5-8250U,
+  GeForce 930MX 2 GB). Chapter 6 — "100% GPU" in ollama ps is no
+  longer presented as proof of speed.
+- Chapter 23 — PowerShell commands for backup and restore added.
+- Chapter 3 — 9B weights read 5.5 GB in the text and 6.6 GB in the
+  table — 6.6 GB. Chapter 18 — ninety readings — sixty.
+- Chapters 7, 16, 26 — repeated tables, and a repeated paragraph in
+  Chapter 26 — removed.
+
 ## 2026-12-21 — editorial round
 
 - The manuscript was cut by about 18% (49,038 to 40,376 words
