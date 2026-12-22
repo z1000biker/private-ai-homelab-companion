@@ -7,7 +7,7 @@
 # OPEN_WEBUI_UID / OPEN_WEBUI_GID if you run Open WebUI non-root).
 set -euo pipefail
 ARCHIVE=${1:?usage: restore.sh ARCHIVE [VOLUME]}
-VOLUME=${2:-open-webui-restore}
+VOLUME=${2:-open-webui-drill}
 UID_=${OPEN_WEBUI_UID:-0}
 GID_=${OPEN_WEBUI_GID:-0}
 
@@ -56,5 +56,5 @@ docker run --rm -v "$VOLUME":/data alpine \
 CREATED=0
 trap - EXIT INT TERM
 echo "Restored to volume $VOLUME (ownership ${UID_}:${GID_})."
-echo "Verify: start a test stack on a spare port, log in,"
-echo "open an old chat, ask one known-answer question (Chapter 23)."
+echo "Next: start docker-compose.drill.yml (see its header), log in on"
+echo "http://127.0.0.1:3001, open an old chat, ask one known question."

@@ -1,2 +1,0 @@
-# Copy to .env and replace with this server's reserved LAN address.
-MQTT_BIND_ADDRESS=192.168.1.10

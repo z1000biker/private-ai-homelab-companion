@@ -13,6 +13,9 @@ services:
     environment:
       - OLLAMA_BASE_URL=http://host.docker.internal:11434
       - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY}
+      # First start only: no hidden tools, no thinking (Chapter 11).
+      - 'DEFAULT_MODEL_METADATA={"capabilities":{"builtin_tools":false}}'
+      - 'DEFAULT_MODEL_PARAMS={"think":false}'
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:

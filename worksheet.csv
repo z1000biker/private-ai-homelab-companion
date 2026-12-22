@@ -1,1 +1,0 @@
-date,machine,os,runtime,model,quant,context,prompt_tok_s,generation_tok_s,ttft_s,memory_gb,idle_w,load_w

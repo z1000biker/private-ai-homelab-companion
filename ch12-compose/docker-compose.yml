@@ -29,6 +29,9 @@ services:
     environment:
       - OLLAMA_BASE_URL=http://ollama:11434
       - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY}
+      # First start only: no hidden tools, no thinking (Chapter 11).
+      - 'DEFAULT_MODEL_METADATA={"capabilities":{"builtin_tools":false}}'
+      - 'DEFAULT_MODEL_PARAMS={"think":false}'
     ports:
       - "127.0.0.1:3000:8080"
     volumes:

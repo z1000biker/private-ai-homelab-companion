@@ -98,11 +98,13 @@ def worker(client):
         now = time.monotonic()
         if fresh_topics(now) and ready_since is None:
             ready_since = now
+        if fresh_topics(now):
+            warned_at = None  # sensors are back: arm the next warning
         due_first = (last is None and ready_since is not None
                      and now - ready_since >= FIRST_DELAY)
         due_next = last is not None and now - last >= INTERVAL
-        # A sensor that never sends must not mean silence forever:
-        # warn after five minutes, then repeat with the briefings.
+        # Silence must not go unnoticed: warn when readings stop, or
+        # five minutes after start, then once every INTERVAL.
         due_warn = (not fresh_topics(now)
                     and now - started >= NO_SENSOR_AFTER
                     and (warned_at is None
@@ -110,9 +112,13 @@ def worker(client):
         if due_first or due_next:
             summarise(client, now)
             last = now
+            if not fresh_topics(now):
+                warned_at = now
         elif due_warn:
             summarise(client, now)
             warned_at = now
+            if last is not None:
+                last = now  # one timer: never two warnings
 
 if __name__ == "__main__":
     client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2,
@@ -121,7 +127,8 @@ if __name__ == "__main__":
     client.on_connect = on_connect
     client.on_message = on_message
     client.reconnect_delay_set(min_delay=1, max_delay=60)
-    client.connect(BROKER, 1883, keepalive=60)
+    # connect_async lets loop_forever retry if the broker is not up yet.
+    client.connect_async(BROKER, 1883, keepalive=60)
     threading.Thread(target=worker, args=(client,),
                      daemon=True).start()
     client.loop_forever(retry_first_connection=True)
